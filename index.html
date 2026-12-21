@@ -165,17 +165,28 @@ footer a{color:#B8B2A8;text-decoration:none;margin-right:18px}
 .regen .doc ul li b{font-weight:500;color:var(--ink);margin-right:10px;font-family:'Jost',sans-serif}
 @media(max-width:860px){.regen .lead{grid-template-columns:1fr}.regen .facts{grid-template-columns:1fr}.regen .doc{grid-template-columns:1fr;padding:24px}.regen .doc img{max-width:200px}}
 .regen.alt{background:var(--paper);border-top:0}
-/* 幹細胞上清液の欄：白い背景の右上に、女性のイメージ写真を薄く敷く（文字の読みやすさを優先して薄くしている。AI で制作したイメージ） */
+/* 幹細胞上清液の欄：白い背景の右側に、女性のイメージ写真（顔から胸元の手前まで）を薄く敷く。AI で制作したイメージ */
 #regen{position:relative;isolation:isolate;overflow:hidden}
-#regen:before{content:"";position:absolute;z-index:-1;top:0;right:0;width:min(100%,840px);aspect-ratio:16/9;background:url(img/regen_bg.jpg) right top/cover no-repeat;opacity:.3;pointer-events:none}
+#regen:before{content:"";position:absolute;z-index:-1;top:0;right:0;aspect-ratio:1024/1200;background:url(img/regen_bg_tall.jpg) right top/cover no-repeat;pointer-events:none}
 #regen .facts div{background:rgba(255,255,255,.82)}
-@media(max-width:860px){#regen:before{width:max(100%,720px);opacity:.25}}
-/* 横型（861px 以上）：説明文と表を左に縦に並べ、右を写真のために空ける（表が顔に重ならないようにする）。見出しの下線も左の幅で止める。写真は縦長（顔から胸元の手前まで）にして、右下に白い余白が残らないようにする */
-@media(min-width:861px){
+/* 縦型のスマホ（520px 以下）：写真を右端に寄せる。文字が上に重なるので薄くしている */
+@media(max-width:520px){#regen:before{width:66vw;right:-9vw;opacity:.28}}
+/* 521px 以上（折りたたみ端末・タブレット・PC）：説明文と表を左に縦に並べ、右を写真のために空ける（表が顔に重ならないようにする）。見出しの下線も左の幅で止める */
+@media(min-width:521px){
  #regen .sec-head{max-width:58%}
  #regen .lead{grid-template-columns:1fr;gap:28px;max-width:58%}
- #regen:before{width:clamp(400px,48vw,640px);aspect-ratio:1024/1200;background-image:url(img/regen_bg_tall.jpg);right:max(0px,calc(50% - 640px));opacity:.42}
+ #regen:before{width:clamp(250px,48vw,640px);right:max(0px,calc(50% - 640px));opacity:.42}
 }
+/* 521〜860px（折りたたみ端末・タブレット）：見出しと説明文は写真の左、表は写真の下で幅いっぱいに置く（右側に白い余白を残さない） */
+@media(min-width:521px) and (max-width:860px){
+ #regen .sec-head{max-width:60%}
+ #regen .sec-head h2.serif{font-size:clamp(19px,3.4vw,26px);letter-spacing:.02em;text-wrap:balance}
+ #regen .lead{max-width:none}
+ #regen .lead>p{max-width:60%}
+ #regen:before{width:46vw}
+}
+@media(min-width:521px) and (max-width:700px){#regen:before{width:50vw}}
+@media(min-width:521px) and (max-width:600px){#regen .sec-head{max-width:65%}#regen .sec-head h2.serif{font-size:18px}}
 .regen.alt .doc{background:#fff}
 .regen.alt .facts div{background:var(--paper)}
 

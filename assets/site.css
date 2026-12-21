@@ -226,3 +226,32 @@ p,li,dd,h2,h3,h4,.note .wrap,.sub{text-wrap:pretty}
 @media(max-width:340px){.sec-head h2.serif,.tech h2.serif{font-size:17px}.hero h1.serif{font-size:26px}}
 /* フッター：リンクの文言や住所・電話番号が、語の途中で次の行に分かれないようにする */
 footer a,footer .nb{display:inline-block}
+/* 折りたたみ端末・タブレット（521〜900px）：スマホ用の1列・2列の並びのままだと写真が大きくなりすぎるので、PC に近い並びにする */
+@media(min-width:521px) and (max-width:900px){
+ .grid,.grid.g3,.grid.g5{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .card span.cat{font-size:10px;letter-spacing:.04em}
+ .pick .wrap{grid-template-columns:2fr 3fr;gap:24px;align-items:start}
+ .pick .img{padding:16px}
+ .tsb .wrap{grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .tsb .im{grid-template-columns:1fr}
+ .regen .doc{grid-template-columns:150px 1fr;gap:22px;align-items:start}
+ .qk{grid-template-columns:150px 1fr}
+ /* ハサミのページ：冒頭は文章と写真を横並び、スムースロックは映像と説明を横並び、定番2本は2列 */
+ .ts-hero .wrap{grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .lockrow{grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .base{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+}
+/* 幹細胞上清液の4品：521〜700px は写真を左・説明を右に置いた横長の札を2列に並べる */
+@media(min-width:521px) and (max-width:700px){
+ #regen .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+ #regen .grid .card{flex-direction:row;align-items:flex-start;gap:10px}
+ #regen .grid .card .ph{flex:0 0 84px;padding:5px}
+ #regen .grid .card .ph img{max-width:94%;max-height:94%}
+ #regen .grid .card .nm{font-size:13px;letter-spacing:0}
+}
+@media(min-width:701px) and (max-width:900px){
+ .mkg,.mkg[data-cols]{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .grid,#regen .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid.g5{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+}
