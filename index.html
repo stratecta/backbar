@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BACKBAR｜サロン・美容ディーラー専用卸｜幹細胞上清液・P-UP テラヘルツ｜株式会社STRATECTA</title>
 <meta name="description" content="BACKBAR（株式会社STRATECTA 美容事業部）は、再生医療の現場で使われる幹細胞上清液と、株式会社フロンテ製の超美振動テラヘルツ P-UP シリーズ（ドライヤー・ブラシ・タオル・ヘアケア）の全69品目を、サロンと美容ディーラーに会員専用の卸価格でお届けする卸窓口です。">
-<meta property="og:title" content="BACKBAR｜サロン・美容ディーラー専用卸｜幹細胞上清液・P-UP テラヘルツ｜株式会社STRATECTA">
-<meta property="og:description" content="幹細胞上清液とP-UP シリーズ、全69品目をサロン・美容ディーラー専用の卸価格で。会員申請は申請フォームから（無料・1分）。">
-<meta property="og:image" content="https://backbar.stratecta-inc.com/img/icon.png">
+<meta property="og:title" content="BACKBAR｜バックバーに並ぶ、プロのための商材を。">
+<meta property="og:description" content="施術で使う商材から、店販品、ヘアカット用のハサミまで。サロンワークを支える品を、メーカーごとにご案内します。会員申請は無料・1分。">
+<meta property="og:image" content="https://backbar.stratecta-inc.com/img/og_top.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://backbar.stratecta-inc.com/">
 <meta name="msvalidate.01" content="E8089F42CEC8B55B561F9D104F5B1281">
 <meta property="og:url" content="https://backbar.stratecta-inc.com/">
@@ -274,6 +277,12 @@ section{scroll-margin-top:60px}
 .hero .bt{animation:rise 1s var(--ease) both}
 .hero .bt:nth-child(1){animation-delay:.7s}
 .hero .bt:nth-child(2){animation-delay:.85s}
+/* 題字：棚の灯りがともるように、左から1文字ずつ光がともる（2026/12/21）。文節ごとにまとめ、途中では折り返さない */
+.hero .wrap>div:first-child>h1.fx-a{animation:none}
+.fx-a .ph{display:inline-block;white-space:nowrap}
+.fx-a .ch{display:inline-block;animation:fxa-on 1.5s cubic-bezier(.2,.7,.2,1) calc(.5s + var(--i)*60ms) both,fxa-breathe 6s ease-in-out calc(2.2s + var(--i)*60ms) infinite}
+@keyframes fxa-on{0%{color:rgba(246,241,234,.1);text-shadow:0 0 0 rgba(255,170,84,0)}35%{color:#FFE7C4;text-shadow:0 0 22px rgba(255,170,84,.95),0 0 60px rgba(255,140,50,.55)}100%{color:#F6F1EA;text-shadow:0 0 26px rgba(255,170,84,.22)}}
+@keyframes fxa-breathe{0%,100%{text-shadow:0 0 26px rgba(255,170,84,.22)}50%{text-shadow:0 0 34px rgba(255,170,84,.42)}}
 
 /* band */
 .band{background:var(--paper);border-top:1px solid rgba(27,27,27,.12);border-bottom:1px solid rgba(27,27,27,.12);overflow:hidden;padding:14px 0}
@@ -360,7 +369,7 @@ footer a:hover{color:var(--paper)}
  .tabs button{flex:none;white-space:nowrap}
 }
 @media (prefers-reduced-motion:reduce){
- .hero .wrap>div:first-child>*,.hero .bt,.band div,.pick .img:before,.pick .img:after,.cue:after,.modal.open,.modal.open .pane{animation:none}
+ .hero .wrap>div:first-child>*,.fx-a .ch,.hero .bt,.band div,.pick .img:before,.pick .img:after,.cue:after,.modal.open,.modal.open .pane{animation:none}
  .js .rv,.js .card{opacity:1;transform:none;transition:none}
  .js .sec-head:after,.js .pick li:before{transform:none;transition:none}
  .hero-bg video{display:none}
@@ -397,7 +406,7 @@ footer a:hover{color:var(--paper)}
 <section id="top" class="hero"><div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:520px)" srcset="img/hero_a_sp.jpg"><img src="img/hero_a_pc.jpg" alt=""></picture><video muted loop playsinline autoplay preload="metadata"><source src="assets/hero_a_sp.mp4" type="video/mp4" media="(max-width:520px)"><source src="assets/hero_a_pc.mp4" type="video/mp4"></video></div><div class="wrap">
  <div style="display:flex;flex-direction:column;gap:24px">
   <span class="eyebrow">Salon &amp; Dealer Supply — Members Only</span>
-  <h1 class="serif">バックバーに並ぶ、<br>プロのための商材を。</h1>
+  <h1 class="serif fx-a" data-bx="1" aria-label="バックバーに並ぶ、プロのための商材を。"><span aria-hidden="true"><span class="ph"><span class="ch" style="--i:0">バ</span><span class="ch" style="--i:1">ッ</span><span class="ch" style="--i:2">ク</span><span class="ch" style="--i:3">バ</span><span class="ch" style="--i:4">ー</span><span class="ch" style="--i:5">に</span></span><span class="ph"><span class="ch" style="--i:6">並</span><span class="ch" style="--i:7">ぶ</span><span class="ch" style="--i:8">、</span></span><br><span class="ph"><span class="ch" style="--i:9">プ</span><span class="ch" style="--i:10">ロ</span><span class="ch" style="--i:11">の</span></span><span class="ph"><span class="ch" style="--i:12">た</span><span class="ch" style="--i:13">め</span><span class="ch" style="--i:14">の</span></span><span class="ph"><span class="ch" style="--i:15">商</span><span class="ch" style="--i:16">材</span><span class="ch" style="--i:17">を</span><span class="ch" style="--i:18">。</span></span></span></h1>
   <p>施術で使う商材から、店販品、ヘアカット用のハサミまで。サロンワークを支える品を、メーカーごとにご案内します。卸販売の商品は、サロンと、サロンを支える美容ディーラーに、会員専用の卸価格でお届けします。</p>
   <div class="ctas"><a class="btn solid" href="https://forms.cloud.microsoft/r/f9vsHdP6Bw" target="_blank" rel="noopener">会員申請（無料・1分）</a><a class="btn" href="#makers">取扱商品を見る</a><a class="btn line" href="https://lin.ee/WGRexV0" target="_blank" rel="noopener">LINE友だち追加</a></div>
   <small style="font-size:12px;color:var(--mute)">卸価格・ロット特典は会員限定（サロン・美容ディーラー）。申請フォームからお申し込みください。</small>
