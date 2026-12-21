@@ -134,14 +134,18 @@ footer a{color:#B8B2A8;text-decoration:none;margin-right:18px}
 .regen.alt{background:var(--paper);border-top:0}
 .regen.alt .doc{background:#fff}
 .regen.alt .facts div{background:var(--paper)}
+/* 中くらいの幅でメニューが2行に折れるのを防ぐ */
+.nav nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1020px){.nav{gap:12px}.nav nav{gap:14px;font-size:12px;letter-spacing:.02em}.nav .btn{padding:12px 16px;font-size:12px;letter-spacing:.04em}}
 </style>
 <script>/* アクセス解析（Google アナリティクス・会社サイトと同じ測定ID）。?ga=off を一度開いた端末では送らない（?ga=on で戻す） */(function(){var id="G-WD78PF4XY0";if(location.hostname!=="backbar.stratecta-inc.com")return;try{var q=location.search;if(/[?&]ga=off(&|$)/.test(q))localStorage.setItem("stratecta_ga_optout","1");if(/[?&]ga=on(&|$)/.test(q))localStorage.removeItem("stratecta_ga_optout");if(localStorage.getItem("stratecta_ga_optout")==="1")return;}catch(e){}var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(/lin\.ee|line\.me/.test(h)){gtag("event","line_click",{page:location.pathname});}else if(h.indexOf("mailto:")===0){gtag("event","contact_email",{page:location.pathname});}else if(h.indexOf("tel:")===0){gtag("event","contact_tel",{page:location.pathname});}else if(/^https?:/.test(h)&&a.host!==location.host){gtag("event","outbound_click",{link_url:h,page:location.pathname});}},true);})();</script>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <header><div class="wrap nav">
  <a href="./" class="brand"><img class="em" src="img/emblem.png" alt="BACKBAR のエンブレム"><img src="img/logo.svg" alt="BACKBAR"></a>
  <nav>
-  <a href="./#regen">幹細胞上清液</a><a href="./#pup">P-UP シリーズ</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a>
+  <a href="products.html">全商品</a><a href="products.html" data-mk>メーカー別</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a>
   <a class="btn solid" href="https://forms.cloud.microsoft/r/f9vsHdP6Bw" target="_blank" rel="noopener">会員申請（無料）</a>
  </nav>
 </div></header>
@@ -181,9 +185,10 @@ footer a{color:#B8B2A8;text-decoration:none;margin-right:18px}
  </div>
 </div></section>
 <footer><div class="wrap">
- <div><div class="fbrand"><img class="em" src="img/emblem_rev.png" alt="BACKBAR のエンブレム"><img src="img/logo_rev.svg" alt="BACKBAR"></div><div>BACKBAR（株式会社STRATECTA 美容事業部）　〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12　TEL 06-7777-6267</div><div>P-UP シリーズ 製造元：株式会社フロンテ。取扱商品は、すべて正規ルートで仕入れた正規品です。</div><div style="margin-top:8px"><a href="./">商品カタログ</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a><a href="https://stratecta-inc.com/">運営会社（株式会社STRATECTA）</a><a href="https://stratecta-inc.com/privacy.html">プライバシーポリシー・外部送信について</a></div></div>
+ <div><div class="fbrand"><img class="em" src="img/emblem_rev.png" alt="BACKBAR のエンブレム"><img src="img/logo_rev.svg" alt="BACKBAR"></div><div>BACKBAR（株式会社STRATECTA 美容事業部）　〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12　TEL 06-7777-6267</div><div>P-UP シリーズ 製造元：株式会社フロンテ。取扱商品は、すべて正規ルートで仕入れた正規品です（メーカーから直接お届けするハサミを除く）。</div><div style="margin-top:8px"><a href="products.html">全商品</a><a href="scissors.html">TREASURE SCISSORS（ハサミ）</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a><a href="https://stratecta-inc.com/">運営会社（株式会社STRATECTA）</a><a href="https://stratecta-inc.com/privacy.html">プライバシーポリシー・外部送信について</a></div></div>
  <div style="align-self:flex-end">© STRATECTA Inc.</div>
 </div></footer>
 <script src="assets/budoux-ja.js"></script><script>if(window.BX)BX.apply();</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

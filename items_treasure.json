@@ -1,0 +1,101 @@
+[
+ {
+  "id": "sfca",
+  "name": "SFCA",
+  "cat": "ハサミ",
+  "unit": "スムースロックシザー・5.8／6.3／6.8インチ",
+  "img": "img/ts_sfca.jpg",
+  "desc": "やわらかく、なめらかな切れ味。髪を通して伝わる手ざわりを大切にした一本です。",
+  "href": "scissors.html#sfca"
+ },
+ {
+  "id": "nfga",
+  "name": "NFGA",
+  "cat": "ハサミ",
+  "unit": "スムースロックシザー・5.8／6.3／6.8インチ",
+  "img": "img/ts_nfga.jpg",
+  "desc": "全体にゆるやかな曲線をつけ、腕や肘の動きに配慮した形。厚みのある動刃で、ドライにもウェットにも使えます。",
+  "href": "scissors.html#nfga"
+ },
+ {
+  "id": "mkfca",
+  "name": "MKFCA",
+  "cat": "ハサミ",
+  "unit": "スムースロックシザー・6.0／6.5／7.0インチ",
+  "img": "img/ts_mkfca.jpg",
+  "desc": "オリジナル鋼 V12 を使った、片剣刃のブラントカット用。力強い切れ味と、重さを感じる形が特徴です。",
+  "href": "scissors.html#mkfca"
+ },
+ {
+  "id": "zfa",
+  "name": "ZFA",
+  "cat": "ハサミ",
+  "unit": "スムースロックシザー・5.8／6.3／6.8インチ",
+  "img": "img/ts_zfa.jpg",
+  "desc": "軟毛から硬毛まで、髪質を選ばずに使える一本です。",
+  "href": "scissors.html#zfa"
+ },
+ {
+  "id": "efca30",
+  "name": "EFCA 30",
+  "cat": "セニング",
+  "unit": "スムースロックシザー・カット率 20〜25%",
+  "img": "img/ts_efca30.jpg",
+  "desc": "クシ刃はLグシ。毛髪を固定せず、逃しながらカットできます。",
+  "href": "scissors.html#efca30"
+ },
+ {
+  "id": "ewfca25",
+  "name": "EWFCA 25",
+  "cat": "セニング",
+  "unit": "スムースロックシザー・カット率 15%",
+  "img": "img/ts_ewfca25.jpg",
+  "desc": "L字型のクシ刃に、棒刃もクシ形状にした両クシ型。どの方向からも抜けやすく、ドライカットでの量感調整に向いています。",
+  "href": "scissors.html#ewfca25"
+ },
+ {
+  "id": "bfca12",
+  "name": "BFCA 12",
+  "cat": "セニング",
+  "unit": "スムースロックシザー・カット率 最大40%",
+  "img": "img/ts_bfca12.jpg",
+  "desc": "刈り上げから毛量調整まで使えるマルチセニング。角度を変えて、カット率を10〜40%で調整できます。",
+  "href": "scissors.html#bfca12"
+ },
+ {
+  "id": "eflz25",
+  "name": "EFLZ 25",
+  "cat": "セニング",
+  "unit": "スムースロックシザー・カット率 30%",
+  "img": "img/ts_eflz25.jpg",
+  "desc": "剣型の棒刃とL字型のクシ刃。幅の広いクシ刃で多めの毛量に対応し、3Dハンドルが手になじみます。",
+  "href": "scissors.html#eflz25"
+ },
+ {
+  "id": "hfc60",
+  "name": "HFC 60",
+  "cat": "ハサミ",
+  "unit": "定番シザー・ベアリング仕様・ハマグリ刃",
+  "img": "img/ts_basic_cut.jpg",
+  "desc": "ブラントカットをはじめ、さまざまなカット技術に応用できます。",
+  "href": "scissors.html#hfc60"
+ },
+ {
+  "id": "kfc60",
+  "name": "KFC 60",
+  "cat": "ハサミ",
+  "unit": "定番シザー・ベアリング仕様・片剣刃",
+  "img": "img/ts_basic_cut.jpg",
+  "desc": "剣型の鋭い刃で、刈り込みや厚いカットでも安定。ブラントカット向きです。",
+  "href": "scissors.html#kfc60"
+ },
+ {
+  "id": "efc30",
+  "name": "EFC 30",
+  "cat": "セニング",
+  "unit": "定番シザー・Lグシ・カット率 20〜25%",
+  "img": "img/ts_basic_thin.jpg",
+  "desc": "クシ刃をLグシにしたセニング。毛髪を固定せず、逃しながらカットできます。",
+  "href": "scissors.html#efc30"
+ }
+]
