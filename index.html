@@ -340,6 +340,7 @@ footer a:hover{color:var(--paper)}
 </style>
 <script>/* アクセス解析（Google アナリティクス・会社サイトと同じ測定ID）。?ga=off を一度開いた端末では送らない（?ga=on で戻す） */(function(){var id="G-WD78PF4XY0";if(location.hostname!=="backbar.stratecta-inc.com")return;try{var q=location.search;if(/[?&]ga=off(&|$)/.test(q))localStorage.setItem("stratecta_ga_optout","1");if(/[?&]ga=on(&|$)/.test(q))localStorage.removeItem("stratecta_ga_optout");if(localStorage.getItem("stratecta_ga_optout")==="1")return;}catch(e){}var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config",id);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(/lin\.ee|line\.me/.test(h)){gtag("event","line_click",{page:location.pathname});}else if(h.indexOf("mailto:")===0){gtag("event","contact_email",{page:location.pathname});}else if(h.indexOf("tel:")===0){gtag("event","contact_tel",{page:location.pathname});}else if(/^https?:/.test(h)&&a.host!==location.host){gtag("event","outbound_click",{link_url:h,page:location.pathname});}},true);})();</script>
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/hero_a.css">
 </head>
 <body>
 <i class="prog" id="prog" aria-hidden="true"></i>
@@ -351,7 +352,7 @@ footer a:hover{color:var(--paper)}
  </nav>
 </div></header>
 
-<section id="top" class="hero"><div class="hero-bg" aria-hidden="true"><video muted loop playsinline autoplay preload="metadata" poster="img/hero_bg.jpg"><source src="assets/hero_bg.mp4" type="video/mp4"></video></div><div class="wrap">
+<section id="top" class="hero"><div class="hero-bg" aria-hidden="true"><picture><source media="(max-width:900px)" srcset="img/hero_a_sp.jpg"><img src="img/hero_a_pc.jpg" alt=""></picture><video muted loop playsinline autoplay preload="metadata"><source src="assets/hero_a_sp.mp4" type="video/mp4" media="(max-width:900px)"><source src="assets/hero_a_pc.mp4" type="video/mp4"></video></div><div class="wrap">
  <div style="display:flex;flex-direction:column;gap:24px">
   <span class="eyebrow">Salon &amp; Dealer Supply — Members Only</span>
   <h1 class="serif">バックバーに並ぶ、<br>プロのための商材を。</h1>
