@@ -187,6 +187,24 @@ footer a{color:#B8B2A8;text-decoration:none;margin-right:18px}
 }
 @media(min-width:521px) and (max-width:700px){#regen:before{width:50vw}}
 @media(min-width:521px) and (max-width:600px){#regen .sec-head{max-width:65%}#regen .sec-head h2.serif{font-size:18px}}
+/* 521〜860px：説明文は写真の横だけ幅を狭め、写真より下は幅いっぱいに流す（列が狭いと行の長さがばらつくため） */
+@media(min-width:521px) and (max-width:860px){
+ #regen .lead>p{max-width:none}
+ #regen .lead>p:before{content:"";float:right;width:40%;height:calc(53.9vw - 250px)}
+}
+@media(min-width:521px) and (max-width:700px){
+ #regen .lead>p:before{height:calc(58.6vw - 250px)}
+ /* 監修医師の欄：写真の横は肩書きと名前だけにして、紹介文と経歴は写真の下で幅いっぱいに */
+ .regen .doc{grid-template-columns:112px 1fr;gap:6px 22px;align-items:center}
+ .regen .doc>div{display:contents}
+ .regen .doc img{grid-column:1;grid-row:1/3}
+ .regen .doc .role{grid-column:2;grid-row:1;align-self:end;margin:0}
+ .regen .doc h3{grid-column:2;grid-row:2;align-self:start;margin:0}
+ .regen .doc p{grid-column:1/-1;margin:18px 0 0}
+ .regen .doc ul{grid-column:1/-1}
+ /* ハサミの欄：見出しの「TREASURE SCISSORS」を1行に収める */
+ #scissors h2{font-size:18px;letter-spacing:.01em}
+}
 .regen.alt .doc{background:#fff}
 .regen.alt .facts div{background:var(--paper)}
 

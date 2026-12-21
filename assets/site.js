@@ -63,12 +63,31 @@ var tb=document.createElement('nav');tb.className='tabbar';tb.setAttribute('aria
 tb.innerHTML=tab('./','HOME','ホーム',here==='index.html')+tab(url(),'PRODUCTS','全商品',here==='products.html')+'<button type="button" data-mk aria-expanded="false"><small>MAKERS</small>メーカー別</button>'+tab('apply.html','APPLY','会員申請',here==='apply.html');
 document.body.appendChild(tb);
 
+/* ---- 下部メニューの動き ----
+   現在地の線：前にいたタブの位置から、いまのタブへすべる。「メーカー別」を開くとその上へ動き、閉じると戻る。
+   押したとき：文字が少し沈み、銅色の光がにじむ（指定は site.css の「下部メニューの動き」） */
+var tabs=[].slice.call(tb.children),cur=-1,mkI=-1,ind=document.createElement('i');
+tabs.forEach(function(t,k){if(t.getAttribute('aria-current')==='page')cur=k;if(t.hasAttribute('data-mk'))mkI=k;});
+ind.className='tb-ind';ind.setAttribute('aria-hidden','true');tb.appendChild(ind);tb.classList.add('has-ind');
+function moveInd(k,anim){ind.style.transition=anim?'':'none';ind.style.opacity=k<0?'0':'1';if(k>=0)ind.style.transform='translateX('+(k*100)+'%)';}
+function keepTab(){try{sessionStorage.setItem('bb-tab',String(cur));}catch(e){}}
+var prevTab=-1;try{prevTab=parseInt(sessionStorage.getItem('bb-tab'),10);if(isNaN(prevTab))prevTab=-1;}catch(e){}
+keepTab();
+if(cur>=0&&prevTab>=0&&prevTab!==cur&&prevTab<tabs.length){moveInd(prevTab,false);ind.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){moveInd(cur,true);});});}
+else{moveInd(cur,false);if(cur>=0)ind.classList.add('grow');}
+tabs.forEach(function(t){
+ t.addEventListener('pointerdown',function(){t.classList.remove('tap');t.offsetWidth;t.classList.add('tap');});
+ t.addEventListener('animationend',function(){t.classList.remove('tap');});
+});
+tb.addEventListener('touchstart',function(){},{passive:true});
+
 /* ---- 開閉 ---- */
 var trig=[].slice.call(document.querySelectorAll('[data-mk]'));
 function setOpen(on){
  if(on){var h=document.querySelector('header');if(h)p.style.top=Math.round(h.getBoundingClientRect().bottom)+'px';}
  p.classList.toggle('open',on);bg.classList.toggle('open',on);
  trig.forEach(function(t){t.setAttribute('aria-expanded',on?'true':'false');});
+ moveInd(on&&mkI>=0?mkI:cur,true);
 }
 trig.forEach(function(t){
  t.setAttribute('aria-expanded','false');t.setAttribute('aria-controls','mkp');
@@ -78,7 +97,7 @@ trig.forEach(function(t){
 bg.addEventListener('click',function(){setOpen(false);});
 p.querySelector('.mkp-x').addEventListener('click',function(){setOpen(false);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
-addEventListener('pageshow',function(){setOpen(false);});
+addEventListener('pageshow',function(){setOpen(false);keepTab();});
 
 /* ヘッダーのメニューで、いまのページに印を付ける */
 [].forEach.call(document.querySelectorAll('header nav a:not(.btn):not([data-mk])'),function(a){

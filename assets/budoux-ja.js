@@ -70,5 +70,31 @@ budoux/module/index.js:
    * limitations under the License.
    *)
 */
-/* BACKBAR：「お問い合わせ」「全商品」「仕上がり」「方向」などは途中で折り返さない（BudouX が語の途中で分けてしまう箇所の区切りを取り除く。足すときは W に [前, 後] を書く） */
-(function(){if(!window.BX)return;var A=BX.apply,H=BX.html,Z="\u200b",W=[["お問い","合わせ"],["全商","品"],["仕","上がり"],["方","向"],["ゆる","やか"],["内部","へ"]];function fix(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=n.nodeValue,c=v;W.forEach(function(p){c=c.split(p[0]+Z+p[1]).join(p[0]+p[1]);});if(c!==v)n.nodeValue=c;}}BX.apply=function(a){A(a);fix(a||document.body);};BX.html=function(s){var t=H(s);W.forEach(function(p){t=t.split(p[0]+"<wbr>"+p[1]).join(p[0]+p[1]);});return t;};})();
+/* BACKBAR：折り返しの整え（BudouX の区切りを、品名・語の途中で切れないように直す）
+   W ＝ 途中で折り返さない語。[前, 後] を書くと、その間の区切りを取り除く。
+   ほかに：英字どうしのハイフン（P-UP）、金額と「（税込）」、「10:00〜18:00」、短い「」の中 では折り返さない。
+   本文（p）では、漢字2字以上＋カタカナ3字以上の境目（再生医療｜センター）でも折り返せるようにして、行の長さのばらつきを減らす。 */
+(function(){if(!window.BX)return;var A=BX.apply,H=BX.html,Z="\u200b",J="\u2060",
+W=[["お問い","合わせ"],["全商","品"],["仕","上がり"],["方","向"],["ゆる","やか"],["内部","へ"],["水素","イオン"],["友だ","ち"],["ひざ","サポーター"],["上清","液"],["お一人","おひとり"],["カット","率"],["（1","回2cc）"]];
+function glue(c){
+ c=c.replace(/([A-Za-z])-(?=[A-Za-z])/g,"$1-"+J);
+ c=c.replace(/(\d)\u200b?（税込）/g,"$1"+J+"（税込）");
+ c=c.replace(/(\d)\u200b?〜\u200b?(?=\d)/g,"$1"+J+"〜"+J);
+ c=c.replace(/「([^「」]{1,30})」/g,function(m,x){var t=x.split(Z).join("");
+  if(/^[\x20-\x7e]+$/.test(t))return t.length<=26?"「"+t.replace(/ /g,"\u00a0")+"」":m;
+  return t.length<=16?"「"+t.replace(/ /g,"\u00a0")+"」":m;});
+ c=c.replace(/」(?=[^\u200b\u2060、。，．）」』\s])/g,"」"+Z);
+ return c;}
+function fix(r){var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),n,b=[],k;
+ while(n=w.nextNode()){var v=n.nodeValue,c=v,e=n.parentElement;
+  if(e&&e.closest&&e.closest("p")&&!e.closest(".card,.nm,h1,h2,h3"))c=c.replace(/([\u4e00-\u9fff]{2})(?=[\u30a1-\u30fa\u30fc]{3})/g,"$1"+Z).split(Z+Z).join(Z);
+  W.forEach(function(p){c=c.split(p[0]+Z+p[1]).join(p[0]+p[1]);});c=glue(c);if(c!==v)n.nodeValue=c;}
+ /* あらかじめ書き出してある商品名は区切りが <wbr> なので、同じ語の途中のものを取り除く */
+ if(r.querySelectorAll){b=r.querySelectorAll("wbr");for(k=0;k<b.length;k++){var x=b[k],a=x.previousSibling,z=x.nextSibling;
+  if(!a||!z||a.nodeType!==3||z.nodeType!==3)continue;
+  if(W.some(function(p){return a.nodeValue.slice(-p[0].length)===p[0]&&z.nodeValue.indexOf(p[1])===0;})||(/\d$/.test(a.nodeValue)&&z.nodeValue.indexOf("（税込）")===0))x.parentNode.removeChild(x);}}}
+/* 手順の説明・肩書き・注記にも文節の区切りを入れる（元の対象に入っていないもの） */
+var MORE=".step .d,.doc .role,.fine,.hero small,.card .meta";
+BX.apply=function(a){try{[].forEach.call((a||document).querySelectorAll(MORE),function(e){e.classList.add("bx");});}catch(e){}A(a);fix(a||document.body);};
+BX.html=function(s){var t=H(s);W.forEach(function(p){t=t.split(p[0]+"<wbr>"+p[1]).join(p[0]+p[1]);});
+ return t.replace(/([A-Za-z])-(?=[A-Za-z])/g,"$1-"+J).replace(/(\d)(?:<wbr>)?（税込）/g,"$1"+J+"（税込）");};})();
