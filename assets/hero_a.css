@@ -3,10 +3,21 @@
 .hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block}
 .hero-bg:after{background:linear-gradient(90deg,rgba(20,19,18,.62) 0%,rgba(20,19,18,.42) 42%,rgba(20,19,18,0) 66%),linear-gradient(0deg,rgba(20,19,18,.35),rgba(20,19,18,0) 30%)}
 @media(min-width:901px){.hero p{max-width:min(500px,42vw)}}
-@media(max-width:900px){
- .hero .wrap{padding-top:clamp(225px,58vw,430px);min-height:0}
- .hero-bg img,.hero-bg video{height:clamp(300px,77vw,560px);object-position:50% 40%}
- .hero-bg:after{background:linear-gradient(180deg,rgba(23,22,21,0) 0,rgba(23,22,21,0) clamp(165px,42vw,310px),#171615 clamp(296px,76vw,552px))}
+/* 当社調整（2026-12-21）：請負人の指定（900px 以下は映像の上半分に文字を重ねる）では、人物の頭の部分しか見えなかったため、幅で2通りに分けた */
+/* 折りたたみ端末・タブレット（521〜900px）：PC と同じ横長の映像を、全体が見える高さで出す。題字は左の壁に重ね、本文とボタンは映像の下 */
+@media(min-width:521px) and (max-width:900px){
+ .hero{padding-top:0}
+ .hero .wrap{padding-top:0;min-height:0}
+ .hero-bg img,.hero-bg video{height:56.25vw;object-position:50% 50%}
+ .hero-bg:after{background:linear-gradient(90deg,rgba(20,19,18,.55) 0%,rgba(20,19,18,.3) 38%,rgba(20,19,18,0) 58%),linear-gradient(180deg,rgba(23,22,21,0) 0,rgba(23,22,21,0) calc(56.25vw - 56px),#171615 56.25vw)}
+ .hero .wrap .eyebrow{margin-top:calc(22vw - 30px);max-width:46vw;font-size:clamp(10px,1.9vw,12px);letter-spacing:.22em}
+ .hero h1{font-size:4.2vw;margin-bottom:calc(22vw - 42px)}
+}
+/* スマホ（520px 以下）：スマホ用の映像を全体が見える高さで出し、暗くするのは下の端だけ。文字は映像の下から始める */
+@media(max-width:520px){
+ .hero .wrap{padding-top:clamp(262px,70vw,380px);min-height:0}
+ .hero-bg img,.hero-bg video{height:clamp(300px,78.4vw,420px);object-position:50% 40%}
+ .hero-bg:after{background:linear-gradient(180deg,rgba(23,22,21,0) 0,rgba(23,22,21,0) clamp(225px,60vw,320px),#171615 clamp(296px,77vw,412px))}
 }
 .hero-bg video{z-index:0}
 @media(prefers-reduced-motion:reduce){.hero-bg video{display:none}}
