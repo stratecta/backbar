@@ -332,7 +332,9 @@ footer a:hover{color:var(--paper)}
 .ts-hero .btn.solid:hover{background:#fff}
 .note{background:#fff;border-bottom:1px solid rgba(27,27,27,.12);padding:22px 0;font-size:14px;line-height:1.9;color:var(--body)}
 .note b{font-weight:500;color:var(--ink)}
-.lockrow{display:grid;grid-template-columns:5fr 6fr;gap:56px;align-items:center}
+.lockrow{display:grid;grid-template-columns:3fr 2fr;gap:56px;align-items:center}
+.lockrow video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:var(--ink)}
+.lockrow .cap{display:block;margin-top:10px;font-size:12px;line-height:1.8;color:var(--mute);text-wrap:pretty}
 .lockrow img{width:100%;height:auto;display:block}
 .lockrow h2{margin:10px 0 16px;font-size:clamp(24px,3vw,32px);line-height:1.5}
 .lockrow p{margin:0;font-size:15px;line-height:2.1;color:var(--body)}
@@ -384,7 +386,7 @@ footer a:hover{color:var(--paper)}
 <section class="ts-hero" id="top"><div class="wrap">
  <div>
   <span class="eyebrow">Treasure Scissors</span>
-  <h1 class="serif">一本一本、<br>職人が手で仕上げるハサミ。</h1>
+  <h1 class="serif">一本一本、<br>職人が手で<br>仕上げるハサミ。</h1>
   <p>TREASURE SCISSORS（トレジャーシザーズ）は、日本製・ハンドメイドのヘアカット用ハサミです。無駄な装飾をはぶき、なめらかに切るための形を追求しています。</p>
   <div class="ctas"><a class="btn solid" href="#lineup">ラインアップを見る</a><a class="btn" href="#contact">お問い合わせ</a></div>
  </div>
@@ -394,7 +396,7 @@ footer a:hover{color:var(--paper)}
 <div class="note"><div class="wrap"><b>フィッティングをしてお渡しするハサミです。</b>特別な一本をお使いいただくために、メーカー認定の担当者が、お一人おひとりに合わせてフィッティングします。BACKBAR の担当がご相談から同行し、ご購入はメーカーとの直接のお取引になります。</div></div>
 
 <section id="smoothlock"><div class="wrap lockrow">
- <img src="img/ts_lock.jpg" width="1080" height="720" alt="スムースロックの部品を分解した写真">
+ <div class="lockv"><video id="lockVideo" muted loop playsinline preload="none" poster="img/ts_lock_3d.jpg" width="1280" height="720" aria-label="スムースロックの部品が分かれ、もとに組み上がる様子を説明する3D映像（実際のハサミとは形や細部が異なります）"><source src="img/ts_lock_3d.mp4" type="video/mp4"></video><span class="cap bx">＊スムースロックの仕組みを説明するための3D映像です。実際のハサミとは、形や細部が異なります。</span></div>
  <div><span class="eyebrow">Smooth Lock</span><h2 class="serif">スムースロックとは</h2>
  <p>トリプルベアリング加工で動刃の摩擦を減らした仕組みです。開閉がなめらかになり、一日に何度もハサミを動かす手の負担に配慮しています。</p></div>
 </div></section>
@@ -451,7 +453,7 @@ footer a:hover{color:var(--paper)}
 </div></section>
 
 <footer><div class="wrap">
- <div><div class="fbrand"><img class="em" src="img/emblem_rev.png" alt="BACKBAR のエンブレム"><img src="img/logo_rev.svg" alt="BACKBAR"></div><div>BACKBAR（株式会社STRATECTA 美容事業部）　〒530-0001 大阪府大阪市北区梅田1-2-2 大阪駅前第2ビル12-12　TEL 06-7777-6267</div><div style="margin-top:8px"><a href="products.html">全商品</a><a href="scissors.html">TREASURE SCISSORS（ハサミ）</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a><a href="https://stratecta-inc.com/">運営会社（株式会社STRATECTA）</a><a href="https://stratecta-inc.com/privacy.html">プライバシーポリシー・外部送信について</a></div></div>
+ <div><div class="fbrand"><img class="em" src="img/emblem_rev.png" alt="BACKBAR のエンブレム"><img src="img/logo_rev.svg" alt="BACKBAR"></div><div><span class="nb">BACKBAR（株式会社STRATECTA 美容事業部）</span>　<span class="nb">〒530-0001</span> <span class="nb">大阪府大阪市北区梅田1-2-2</span> <span class="nb">大阪駅前第2ビル12-12</span>　<span class="nb">TEL 06-7777-6267</span></div><div style="margin-top:8px"><a href="products.html">全商品</a><a href="scissors.html">TREASURE SCISSORS（ハサミ）</a><a href="apply.html">会員申請</a><a href="terms.html">会員規約</a><a href="https://stratecta-inc.com/">運営会社（株式会社STRATECTA）</a><a href="https://stratecta-inc.com/privacy.html">プライバシーポリシー・外部送信について</a></div></div>
  <div style="align-self:flex-end">© STRATECTA Inc.</div>
 </div></footer>
 <script src="assets/budoux-ja.js"></script>
@@ -466,5 +468,9 @@ if(window.BX)BX.apply();
 })();
 </script>
 <script src="assets/site.js"></script>
+<script>
+/* スムースロックの3D映像：画面に入ったら再生し、外れたら止める。自動で再生できない端末と、動きを減らす設定の人には再生ボタンを出す */
+(function(){var v=document.getElementById("lockVideo");if(!v)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){v.controls=true;return;}new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}else{v.pause();}});},{threshold:.25}).observe(v);})();
+</script>
 </body>
 </html>

@@ -216,3 +216,13 @@ header{view-transition-name:bb-header}
  .chips.l2 button{padding:5px 12px}
 }
 @media (prefers-reduced-motion:reduce){.pres.live .card{animation:none}.mkp,.mkp-bg{transition:none}}
+/* 折り返し：本文と見出しの最後の行が1〜2文字だけにならないようにする（対応ブラウザのみ。文節での折り返しは budoux-ja.js） */
+p,li,dd,h2,h3,h4,.note .wrap,.sub{text-wrap:pretty}
+/* スマホの商品カード：長いカテゴリー名（テラアクティブステッカー）が1文字だけ次の行に落ちないよう、字間を詰める */
+@media(max-width:420px){.card span.cat{font-size:10px;letter-spacing:.04em}}
+/* スマホ：トップの2行見出しが「ともに。」だけ3行目に落ちないよう、少し小さくする */
+@media(max-width:430px){.sec-head h2.serif,.tech h2.serif{font-size:21px;letter-spacing:0}}
+@media(max-width:370px){.sec-head h2.serif,.tech h2.serif{font-size:19px}}
+@media(max-width:340px){.sec-head h2.serif,.tech h2.serif{font-size:17px}.hero h1.serif{font-size:26px}}
+/* フッター：リンクの文言や住所・電話番号が、語の途中で次の行に分かれないようにする */
+footer a,footer .nb{display:inline-block}
